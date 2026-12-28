@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these files, please cite the paper and the files."
+title: "A Finite Foundation for Quantum Mechanics from Bits and Records: the Lean 4 files"
+type: software
+authors:
+  - family-names: Brooke
+    given-names: "Ethan S."
+    affiliation: "Independent Researcher, San Anselmo, California, USA"
+    orcid: "https://orcid.org/0009-0001-2261-4682"
+repository-code: "https://github.com/Ethan-Brooke/A-Finite-Foundation-For-Quantum-Mechanics"
+license: Apache-2.0
+version: "1.0"
+date-released: 2026-12-28
+preferred-citation:
+  type: article
+  title: "A Finite Foundation for Quantum Mechanics from Bits and Records"
+  authors:
+    - family-names: Brooke
+      given-names: "Ethan S."
+      orcid: "https://orcid.org/0009-0001-2261-4682"
+  year: 2026
