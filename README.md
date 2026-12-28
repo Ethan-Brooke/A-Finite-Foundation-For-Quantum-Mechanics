@@ -22,7 +22,7 @@ We model the cycle as a Möbius strip, a band whose ends are joined with a half 
 | 3 | 0 1 | halfway around again, on the opposite edge |
 | 4 | 0 0 | home |
 
-The files prove that the cycle of the two bits is this walk along the edge, and that a band without the twist does not have it ([MinimalPage.lean](MinimalPage.lean)).
+The files prove that the cycle of the two bits is this walk along the edge, and that a band without the twist does not have it ([MinimalPage.lean](Lean/MinimalPage.lean)).
 
 ## The model
 
@@ -59,9 +59,9 @@ The [guide](GUIDE.md) lists everything that is put in and everything that is not
 
 ## What is in this repository
 
-There are 173 files. They cover every numbered theorem of the paper and of its Technical Supplement. Lean accepts a proof only if each step follows from what has already been established. It cannot tell whether the definitions describe the world. That is a matter for experiment.
+There are 173 files, in the folder [Lean](Lean). They cover every numbered theorem of the paper and of its Technical Supplement. Lean accepts a proof only if each step follows from what has already been established. It cannot tell whether the definitions describe the world. That is a matter for experiment.
 
-A good file to begin with is [BornFromOneSymmetry.lean](BornFromOneSymmetry.lean). The note at its top states in words what it proves. The [guide](GUIDE.md) says which file contains what.
+A good file to begin with is [BornFromOneSymmetry.lean](Lean/BornFromOneSymmetry.lean). The note at its top states in words what it proves. The [guide](GUIDE.md) says which file contains what.
 
 ## Checking the proofs
 

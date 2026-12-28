@@ -6,7 +6,7 @@ This is for a reader who has the paper at hand and wants to find its statements 
 
 Every numbered theorem and proposition of the article has one or more formal statements, `Paper.theorem1` to `Paper.theorem370`, in the files whose names begin with `Paper`. The last table of the Technical Supplement says which numbers belong to which theorem. A number that is missing there belongs to a remark, or to a statement that the article does not use. Appendix B of the supplement says where a formal statement differs from the printed one, and which remarks and counts were done by hand or by a program only.
 
-The proofs themselves are in the other files. Good places to start:
+The proofs themselves are in the other files. All of them are in the folder [Lean](Lean). Good places to start:
 
 | In the article | Files |
 |---|---|
