@@ -87,7 +87,7 @@ The three axioms are those on which ordinary mathematics in Lean rests. If a pro
 
 ## The paper
 
-*A Finite Foundation for Quantum Mechanics from Bits and Records*, main paper and Technical Supplement, version 1.0. It will be linked here when it is published.
+*A Finite Foundation for Quantum Mechanics from Bits and Records*, main paper and Technical Supplement, version 1.0: [doi.org/10.5281/zenodo.25728551](https://doi.org/10.5281/zenodo.25728551)
 
 It is Paper 50 of a longer series, the [Admissibility Physics Framework](https://admissibilityphysics.com). It can be read without the others.
 
