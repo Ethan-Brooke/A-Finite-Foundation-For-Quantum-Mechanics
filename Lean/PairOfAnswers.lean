@@ -26,6 +26,7 @@ theorem second_rate {x : Runs 2} (hx : NotAll x) (t : Bool) :
   change mirrorOfTwo.weight (amp x) t / (∑ o, mirrorOfTwo.weight (amp x) o) = _
   rw [mirror_in_all]
 
+/-- the products, summed over the second answer, are how often the first comes by itself -/
 theorem stays {x : Runs 2} (hx : NotAll x) (g : Fin 2) :
     ∑ t, joint x g t = first x g := by
   simp only [joint,second_rate hx,← Finset.mul_sum,← Finset.sum_div,mirror_in_all]
@@ -41,6 +42,7 @@ theorem is_distribution {x : Runs 2} (hx : NotAll x) :
   · simp only [stays hx,first_rate hx,← Finset.sum_div]
     exact div_self (size_pos hx).ne'
 
+/-- where the first answer is sure, the product is how often the second comes by itself -/
 theorem sure {x : Runs 2} {g : Fin 2} (h : first x g = 1) (t : Bool) :
     joint x g t = second x t := by rw [joint,h,one_mul]
 

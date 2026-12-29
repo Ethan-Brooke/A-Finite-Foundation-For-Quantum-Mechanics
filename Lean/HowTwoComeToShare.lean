@@ -208,6 +208,7 @@ noncomputable def off (z : Fin (a * b) → ℂ) : ℝ := ∑ j, ∑ j', ∑ i, �
 /-- **how much they share** -/
 noncomputable def howMuch (z : Fin (a * b) → ℂ) : ℝ := off z / size z ^ 2
 
+/-- the two share nothing exactly when the amplitudes are those of one alone beside the other alone -/
 theorem nothing_shared {z : Fin (a * b) → ℂ} : off z = 0 ↔ Separate z := by
   have p : ∀ x : ℂ, 0 ≤ normSq x := normSq_nonneg
   rw [crosswise]; unfold off

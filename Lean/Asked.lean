@@ -406,6 +406,7 @@ theorem part_is (i v : Bool) (x : Bool × Bool) : look i v * val x = ((part i v 
   rcases x with ⟨p, q⟩; cases i <;> cases v <;> cases p <;> cases q <;> simp [look, val, part, Complex.ext_iff]
 theorem counted (i j : Bool) (v x y : Bool × Bool) : (4 * readsTwo i j v x y : ℤ) = ((part i v.1 x).1 + (part j v.2 y).1) ^ 2 + ((part i v.1 x).2 + (part j v.2 y).2) ^ 2 := by revert i j v x y; decide
 
+/-- two strips are asked at once, each for one of its outputs: for one moment at each strip, the rate of a pair of answers is four times the count `readsTwo` -/
 theorem two_at_once (i j : Bool) (v : Bool × Bool) (x y : Bool × Bool) : ((bothRead i j).answer v).often [(0, x), (1, y)] = 4 * readsTwo i j v x y := by
   have e : ![look i v.1, look j v.2] ⬝ᵥ comes [((0 : Fin 2), x), (1, y)] = look i v.1 * val x + look j v.2 * val y := by simp [dotProduct, Fin.sum_univ_two, comes]
   have c : (4 * readsTwo i j v x y : ℝ) = ((4 * readsTwo i j v x y : ℤ) : ℝ) := by push_cast; ring

@@ -1,5 +1,5 @@
 name = "MinimalRecordModel"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["MinimalRecordModel"]
 
 [[require]]
@@ -183,5 +183,24 @@ roots = [
   "AFixedLoss",
   "PaperLoss",
   "PaperHalves",
+  "ForEveryNumber",
+  "TwoWaysOfCounting",
+  "PaperEvery",
+  "Paper50Statement",
+  "ProofWords",
+  "ProofOfClaim1",
+  "ProofOfClaim2",
+  "ProofOfClaim3",
+  "ProofToStrips",
+  "ProofOneStatement",
+  "ProofTwoMoves",
+  "ProofTwoComparisons",
+  "ProofOfClaim4",
+  "ProofOfClaim5",
+  "ProofExperiments",
+  "ProofOfClaims6and7",
+  "Paper50Proved",
+  "WhereAndWhichWave",
+  "PaperStatement",
   "Minimal"
 ]

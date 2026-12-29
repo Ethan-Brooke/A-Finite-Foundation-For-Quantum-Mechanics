@@ -17,6 +17,7 @@ theorem bx : NotAll x := ⟨0, by simpa [x,comesTo,Simple.val] using one_I⟩
 theorem byy : NotAll y := ⟨1, by simpa [y,comesTo,Simple.val] using one_I⟩
 theorem bz : NotAll z := ⟨0, by simpa [z,comesTo,Simple.val] using one_I⟩
 
+/-- the four products, for the first strip and the first output: 1/2, 0, 1/2 and 9/50 -/
 theorem targets : joint x 0 true = 1/2 ∧ joint y 0 true = 0 ∧
     joint onceEach 0 true = 1/2 ∧ joint z 0 true = 9/50 := by
   refine ⟨?_,?_,distinguish.1,?_⟩ <;>

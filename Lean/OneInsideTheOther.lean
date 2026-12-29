@@ -72,6 +72,7 @@ theorem there_is_a_look (hn : 2 ≤ n) (ex : ∀ a b : Fin n, a ≠ b → ∃ c,
 /-- **one arrival:** go there, look, go back; then half a round, there and back with no look, and half a round again -/
 noncomputable def arrival (look p : Run n) : Run n := (p ++ (look ++ way_home p)) ++ (half_way_there ++ ((p ++ way_home p) ++ half_way_there))
 
+/-- one arrival, there with a look and back, brings every strip home -/
 theorem arrival_home {look : Run n} {c : ℂ} (hl : Looks look c) (p : Run n) : mat1 (arrival look p) = 1 := by
   simp only [arrival, mat1_two, hl.1, back_is, halfway_is, mul_one, mul_neg, neg_neg]
 

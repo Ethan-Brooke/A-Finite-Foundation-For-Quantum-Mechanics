@@ -36,6 +36,7 @@ theorem byy : NotAll y := ⟨0, by simpa [y,comesTo,Simple.val] using one_I⟩
 theorem bu : NotAll u := ⟨0, by simpa [u,comesTo,Simple.val] using one_I⟩
 theorem bz : NotAll z := ⟨1, by simpa [z,comesTo,Simple.val] using one_I⟩
 
+/-- the four shares of the first strip by the rule for three strips: 0, 1, 1/2 and 0 -/
 theorem targets : other x 0 = 0 ∧ other y 0 = 1 ∧ other u 0 = 1/2 ∧ other z 0 = 0 := by
   have h := three_are_not_enough
   refine ⟨h.nothing _ _ rfl,?_,?_,?_⟩

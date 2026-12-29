@@ -152,6 +152,7 @@ theorem count_rev (n : E → ZMod 4) {x y : V} (w : Way src dst x y) : w.rev.cou
   | on e w ih => simp only [Way.rev, count_andThen, Way.count, ih]; ring
   | back e w ih => simp only [Way.rev, count_andThen, Way.count, ih]; ring
 omit [DecidableEq V] [Fintype E] [DecidableEq E] in
+/-- if the references are changed, the count along a way changes by the difference of the changes at its two ends -/
 theorem count_moved (n : E → ZMod 4) (g : V → ZMod 4) {x y : V} (w : Way src dst x y) : w.count (n + moved src dst g) = w.count n + (g y - g x) := by
   induction w with
   | home => simp [Way.count]
@@ -207,6 +208,7 @@ def brought (m : E → ZMod 4) (x : V) : ZMod 4 := ∑ e, if dst e = x then m e 
 def here (p : T → V) (x : V) : ZMod 4 := ∑ t, if p t = x then q t else 0
 
 omit [DecidableEq E] [DecidableEq T] in
+/-- a change of the references multiplies the state of systems at given places, with links that carry given charges, by one power of `I` -/
 theorem frame_does (g : V → ZMod 4) {m : E → ZMod 4} {φ : (E → ZMod 4) → ℂ} (c : Carries m φ) (p : T → V) :
     (frame src dst q g).act (at_ p φ) = q4 (∑ t, q t * g (p t) + ∑ e, m e * moved src dst g e) • at_ p φ := by
   funext s; show q4 (∑ t, q t * g (s.1 t)) * at_ p φ (s.1, s.2 - moved src dst g) = q4 _ * at_ p φ s

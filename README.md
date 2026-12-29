@@ -59,9 +59,9 @@ The [guide](GUIDE.md) lists everything that is put in and everything that is not
 
 ## What is in this repository
 
-There are 173 files, in the folder [Lean](Lean). They cover every numbered theorem of the paper and of its Technical Supplement. Lean accepts a proof only if each step follows from what has already been established. It cannot tell whether the definitions describe the world. That is a matter for experiment.
+There are 192 files, in the folder [Lean](Lean). They cover every numbered theorem of the paper and of its Technical Supplement. Lean accepts a proof only if each step follows from what has already been established. It cannot tell whether the definitions describe the world. That is a matter for experiment.
 
-A good file to begin with is [BornFromOneSymmetry.lean](Lean/BornFromOneSymmetry.lean). The note at its top states in words what it proves. The [guide](GUIDE.md) says which file contains what.
+A good file to begin with is [Paper50Statement.lean](Lean/Paper50Statement.lean). It states seven of the main results, in Lean and in words, with every definition that they need. The *Formal Statement of the Main Results*, which is published with the paper, prints it in two columns, the words beside the Lean. The [guide](GUIDE.md) says which file contains what.
 
 ## Checking the proofs
 
@@ -79,7 +79,7 @@ The first command fetches Mathlib, the shared library of mathematics on which th
 The output should contain these two statements:
 
 ```
-4219 theorems, none outside the three standard axioms
+4645 theorems, none outside the three standard axioms
 Build completed successfully
 ```
 
@@ -87,7 +87,7 @@ The three axioms are those on which ordinary mathematics in Lean rests. If a pro
 
 ## The paper
 
-*A Finite Foundation for Quantum Mechanics from Bits and Records*, main paper and Technical Supplement, version 1.0: [doi.org/10.5281/zenodo.25728551](https://doi.org/10.5281/zenodo.25728551)
+*A Finite Foundation for Quantum Mechanics from Bits and Records*, main paper, Technical Supplement and Formal Statement of the Main Results, version 1.1: [doi.org/10.5281/zenodo.25728551](https://doi.org/10.5281/zenodo.25728551)
 
 It is Paper 50 of a longer series, the [Admissibility Physics Framework](https://admissibilityphysics.com). It can be read without the others.
 

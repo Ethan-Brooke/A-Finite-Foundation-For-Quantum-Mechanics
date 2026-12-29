@@ -4,9 +4,15 @@ This is for a reader who has the paper at hand and wants to find its statements 
 
 ## Which file holds what
 
-Every numbered theorem and proposition of the article has one or more formal statements, `Paper.theorem1` to `Paper.theorem370`, in the files whose names begin with `Paper`. The last table of the Technical Supplement says which numbers belong to which theorem. A number that is missing there belongs to a remark, or to a statement that the article does not use. Appendix B of the supplement says where a formal statement differs from the printed one, and which remarks and counts were done by hand or by a program only.
+Every numbered theorem and proposition of the article has one or more formal statements, `Paper.theorem1` to `Paper.theorem407`, in the files whose names begin with `Paper`. Appendix B of the Technical Supplement says which numbers belong to which theorem and to which remark, where a formal statement differs from the printed one, and which remarks and numbers have no formal proof. A number that is missing there belongs to a statement that the article does not use.
 
-The proofs themselves are in the other files. All of them are in the folder [Lean](Lean). Good places to start:
+The names stand in this order: `Paper` (1 to 48), `PaperMore` (49 to 65), `PaperRest` (66 to 76), `PaperLast` (77 to 81), `PaperRun` (82 to 85), `PaperTrace` (86 to 98), `PaperFree` (99 to 119), `PaperPairs` (120 to 142), `PaperPoints` (143 to 157), `PaperRecords` (158 to 180), `PaperRaw` (181 to 200), `PaperWhere` (201 to 207), `PaperSuccession` (208 to 215), `PaperAfter` (216 to 222), `PaperTwo` (223 to 239), `PaperJoint` (240 to 292), `PaperReturn` (293 to 323), `PaperTraces` (324 to 350), `PaperBorn` (351 to 359), `PaperLoss` (360 to 364), `PaperHalves` (365 to 370), `PaperEvery` (371 to 391) and `PaperStatement` (392 to 407). Most of them are second names of theorems that are proved in other files. The names `MainPaper.theorem1` to `MainPaper.theorem37` follow a different numbering.
+
+The proofs themselves are in the other files. All of them are in the folder [Lean](Lean).
+
+**One file can be read by itself.** [Paper50Statement.lean](Lean/Paper50Statement.lean) is the formal statement of seven of the article's main results, with every definition that they need, in about 500 lines with their comments. It proves nothing. The proofs are in the files whose names begin with `Proof`, and `Paper50Proved` puts them together. To know what these seven results say, no other file has to be read.
+
+Good places to start:
 
 | In the article | Files |
 |---|---|
@@ -16,17 +22,18 @@ The proofs themselves are in the other files. All of them are in the folder [Lea
 | Superposition: what a coherent run leaves | `OwnMoments`, `PaperOwn`, `Copies`, `OneRun` |
 | States, measurements and channels, approximated | `SimpleDirect`, `Rounding`, `Accuracy`, `Takes` |
 | Operations one after another | `OneInsideTheOther` |
-| Four conditions that determine the model | `Systems`, `Rings`, `Forced`, `Common`, `Model`, `Rivals` |
-| Two systems, Bell and CHSH, entanglement | `WhyPairs`, `WhatIsDoneToOne`, `MainBell`, `HowTwoComeToShare`, `TheyCan` |
+| Four conditions that give the strips | `ProofOfClaim4`, `ProofOneStatement`, `ProofTwoComparisons`, `ProofTwoMoves`, and `Systems`, `Rings`, `Forced`, `Common`, `Model`, `Rivals` |
+| Two systems, Bell and CHSH, entanglement | `WhyPairs`, `WhatIsDoneToOne`, `ForEveryNumber`, `MainBell`, `HowTwoComeToShare`, `TheyCan` |
 | Born's rule from one symmetry, and back | `BornFromOneSymmetry`, with `LongRun` |
 | A fair apparatus | `MinimalMeter`, `Fair`, `EvenReturns`, `FairGivesTheRest` |
 | Runs that leave no trace, and the weights | `NoTraces`, with `NothingKeepsTheOrder` and `HowFarOff` |
 | One experiment for all runs | `NoTraces` (its last part), `HowFarOff`, `BothNearly`, `NumberAndSeries` |
 | What a trace would look like, and the test with a trapped ion | `AFixedLoss`, `PaperLoss`, `PaperHalves` |
-| Relative frequencies in the long run | `InTheLongRun`, `TryAfterTry`, `OneDevice` |
-| Questions, Sorkin's rule | `EveryQuestion`, `AnyOtherQuestion`, `WhoAsks`, `WhatAYesLeaves`, `OverlapFromPlaces`, `Asked`, `InPairsToo`, `AtOnce` |
+| Relative frequencies in the long run | `InTheLongRun`, `TryAfterTry`, `OneDevice`, `ForEveryNumber`, `TwoWaysOfCounting` |
+| Questions, Sorkin's rule | `EveryQuestion`, `ForEveryNumber`, `AnyOtherQuestion`, `WhoAsks`, `WhatAYesLeaves`, `OverlapFromPlaces`, `Asked`, `InPairsToo`, `AtOnce` |
 | Time | `MainTime`, `MinimalTime`, `MinimalClock`, `MinimalWatch` |
 | Three directions | `MainDirections`, `MinimalSpace`, `MinimalGoes`, `GridOfAnswers` |
+| Position and motion | `WhereAndWhichWave` |
 | Local references and links | `ALinkOfItsOwn` |
 | The model drawn in the marks of Spencer-Brown's *Laws of Form* | `TheMark`, `DrawnFree`, `DrawnWhole` |
 | Other forms of the conditions, used in some of the proofs | `PassedThereAndBack`, `WhatIsUndone`, `MirrorOrRound`, `SeriesThereAndBack`, `UnlessAllCancels`, `TakingNote`, `WhatIsDoneElsewhere`, `NothingLostPlainly`, `ThreeStrips` |
@@ -65,6 +72,7 @@ The files were written before the article, and they use plainer words. This tabl
 | `One`, `SameRun`, `ARound`, `Elsewhere` | conditions (T1), (T2), (T3), (T4) |
 | `Apart` in `NoTraces` | condition (S), on two systems |
 | `shares` | the squared amplitudes over their sum |
+| `Sq` in `ForEveryNumber` | the shares are the squared amplitudes over their sum |
 | `partly u` | the shares (S9.4) with the number `v = u` |
 
 ## Everything that is put in

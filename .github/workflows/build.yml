@@ -27,4 +27,4 @@ jobs:
         run: |
           set -o pipefail
           lake build 2>&1 | tee build.txt | grep -v "warning\|linter" | tail -40
-          grep "4219 theorems, none outside the three standard axioms" build.txt
+          grep "4645 theorems, none outside the three standard axioms" build.txt

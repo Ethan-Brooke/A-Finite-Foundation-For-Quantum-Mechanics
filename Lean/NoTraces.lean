@@ -83,6 +83,7 @@ variable {s : ∀ n, Runs n → Fin n → ℝ} (h : NoTrace s)
 include h
 
 theorem plain : Plain s := ⟨h.one, h.elsewhere, fun n m _ => ⟨n + m, Fin.castAddEmb m, le_rfl, h.same _⟩⟩
+/-- it is never found at a strip where it has not been -/
 theorem not_there {x : Runs n} (x0 : NotAll x) {i : Fin n} (e : x i = []) : s n x i = 0 := nothing_there h.one h.same x0 e
 
 /-- the order of the moments isn't noticed -/

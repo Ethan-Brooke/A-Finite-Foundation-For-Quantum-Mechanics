@@ -176,16 +176,35 @@ import PaperBorn
 import AFixedLoss
 import PaperLoss
 import PaperHalves
+import ForEveryNumber
+import TwoWaysOfCounting
+import PaperEvery
+import Paper50Statement
+import ProofWords
+import ProofOfClaim1
+import ProofOfClaim2
+import ProofOfClaim3
+import ProofToStrips
+import ProofOneStatement
+import ProofTwoMoves
+import ProofTwoComparisons
+import ProofOfClaim4
+import ProofOfClaim5
+import ProofExperiments
+import ProofOfClaims6and7
+import Paper50Proved
+import WhereAndWhichWave
+import PaperStatement
 
 /-!
 **The minimal record model.** This file imports every other one. When it is built it goes through all theorems of these files and reports any that depends on an axiom beyond the three that are standard in Lean (`propext`, `Classical.choice`, `Quot.sound`).
-The statements of the article are `Paper.theorem1` to `Paper.theorem370`. The last table of its Technical Supplement gives the correspondence.
+The statements of the article are `Paper.theorem1` to `Paper.theorem407`. Appendix B of its Technical Supplement gives the correspondence.
 -/
 
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let mods : List Name := [`TheMark, `SimpleDirect, `MinimalPage, `MinimalChain, `MainPaper, `MinimalAgain, `MinimalStages, `MinimalFine, `MinimalClauses1, `MinimalClauses2, `MinimalClauses3, `MinimalClauses4, `MinimalClauses5, `MinimalFarEnd, `MinimalClosing, `MinimalForms, `MinimalThree, `MinimalSpace, `MinimalSquare, `GridOfAnswers, `MinimalFourteen, `MinimalNine, `NothingLeftOut, `HowOften, `OneFact, `EveryTrial, `MainForm, `MainBell, `WhyTwo, `OneNumber, `InPairs, `WhyPairs, `EitherWay, `OneBook, `MinimalMeter, `MeterTrials, `AllTheOrders, `MinimalTime, `MinimalWatch, `OnePage, `MainMore, `MinimalClock, `MainTime, `MinimalGoes, `RawOnTheGrid, `OneGrid, `MinimalWayRound, `MainDirections, `MainReference, `Systems, `Rings, `Forced, `Model, `Common, `Rivals, `WayRound, `Told, `Strips, `Ends, `Price, `Counts, `Adding, `Outside, `Together, `Undo, `Context, `JustTogether, `Realize, `Paper, `NoLoss, `Trace, `Twos, `LongRun, `Tighter, `PaperMore, `Copies, `Fair, `PaperRest, `Rounding, `Accuracy, `Takes, `Apart, `PaperLast, `OneRun, `PaperRun, `NoWhen, `Looks, `OneStripPairs, `PaperTrace, `OwnMoments, `Meetings, `HalfExchange, `Settled, `Asked, `PaperOwn, `PaperAsked, `PaperFree, `OneCase, `OnPairs, `WithoutPairs, `InPairsToo, `AtOnce, `Triggers, `PaperPairs, `ThreePoints, `PaperPoints, `OneDivision, `RecordStays, `RecordRivals, `Comparisons, `DrawnFree, `DrawnWhole, `OneNumberLeft, `EarlyOrLate, `PaperRecords, `WhatIsDoneElsewhere, `AKeeperOfTheSums, `TwoLaws, `AnyOtherQuestion, `NothingLostPlainly, `ThreeStrips, `PaperRaw, `RatesRescaled, `WhereAllCancels, `RatesByTheirTotal, `PaperWhere, `WhatAYesLeaves, `OneDemandIsEnough, `OneInsideTheOther, `PaperSuccession, `PaperAfter, `WhatIsDoneToOne, `ThreeNotReduced, `PairOfAnswers, `PairNotReduced, `WhereItself, `PaperTwo, `ElsewhereFromTwo, `UnlessAllCancels, `HowTwoComeToShare, `TheyCan, `ALinkOfItsOwn, `MarkedPlainly, `JointMore, `OverlapFromPlaces, `TryAfterTry, `TryAfterTryFour, `SeriesPlainly, `PaperJoint, `PassedThereAndBack, `WhatIsUndone, `SeriesThereAndBack, `EvenReturns, `FairGivesTheRest, `TakingNote, `WhoAsks, `MirrorOrRound, `PaperReturn, `NothingKeepsTheOrder, `HowFarOff, `BothNearly, `NoTraces, `EveryQuestion, `InTheLongRun, `OneDevice, `PaperTraces, `BornFromOneSymmetry, `NumberAndSeries, `PaperBorn, `AFixedLoss, `PaperLoss, `PaperHalves]
+  let mods : List Name := [`TheMark, `SimpleDirect, `MinimalPage, `MinimalChain, `MainPaper, `MinimalAgain, `MinimalStages, `MinimalFine, `MinimalClauses1, `MinimalClauses2, `MinimalClauses3, `MinimalClauses4, `MinimalClauses5, `MinimalFarEnd, `MinimalClosing, `MinimalForms, `MinimalThree, `MinimalSpace, `MinimalSquare, `GridOfAnswers, `MinimalFourteen, `MinimalNine, `NothingLeftOut, `HowOften, `OneFact, `EveryTrial, `MainForm, `MainBell, `WhyTwo, `OneNumber, `InPairs, `WhyPairs, `EitherWay, `OneBook, `MinimalMeter, `MeterTrials, `AllTheOrders, `MinimalTime, `MinimalWatch, `OnePage, `MainMore, `MinimalClock, `MainTime, `MinimalGoes, `RawOnTheGrid, `OneGrid, `MinimalWayRound, `MainDirections, `MainReference, `Systems, `Rings, `Forced, `Model, `Common, `Rivals, `WayRound, `Told, `Strips, `Ends, `Price, `Counts, `Adding, `Outside, `Together, `Undo, `Context, `JustTogether, `Realize, `Paper, `NoLoss, `Trace, `Twos, `LongRun, `Tighter, `PaperMore, `Copies, `Fair, `PaperRest, `Rounding, `Accuracy, `Takes, `Apart, `PaperLast, `OneRun, `PaperRun, `NoWhen, `Looks, `OneStripPairs, `PaperTrace, `OwnMoments, `Meetings, `HalfExchange, `Settled, `Asked, `PaperOwn, `PaperAsked, `PaperFree, `OneCase, `OnPairs, `WithoutPairs, `InPairsToo, `AtOnce, `Triggers, `PaperPairs, `ThreePoints, `PaperPoints, `OneDivision, `RecordStays, `RecordRivals, `Comparisons, `DrawnFree, `DrawnWhole, `OneNumberLeft, `EarlyOrLate, `PaperRecords, `WhatIsDoneElsewhere, `AKeeperOfTheSums, `TwoLaws, `AnyOtherQuestion, `NothingLostPlainly, `ThreeStrips, `PaperRaw, `RatesRescaled, `WhereAllCancels, `RatesByTheirTotal, `PaperWhere, `WhatAYesLeaves, `OneDemandIsEnough, `OneInsideTheOther, `PaperSuccession, `PaperAfter, `WhatIsDoneToOne, `ThreeNotReduced, `PairOfAnswers, `PairNotReduced, `WhereItself, `PaperTwo, `ElsewhereFromTwo, `UnlessAllCancels, `HowTwoComeToShare, `TheyCan, `ALinkOfItsOwn, `MarkedPlainly, `JointMore, `OverlapFromPlaces, `TryAfterTry, `TryAfterTryFour, `SeriesPlainly, `PaperJoint, `PassedThereAndBack, `WhatIsUndone, `SeriesThereAndBack, `EvenReturns, `FairGivesTheRest, `TakingNote, `WhoAsks, `MirrorOrRound, `PaperReturn, `NothingKeepsTheOrder, `HowFarOff, `BothNearly, `NoTraces, `EveryQuestion, `InTheLongRun, `OneDevice, `PaperTraces, `BornFromOneSymmetry, `NumberAndSeries, `PaperBorn, `AFixedLoss, `PaperLoss, `PaperHalves, `ForEveryNumber, `TwoWaysOfCounting, `PaperEvery, `Paper50Statement, `ProofWords, `ProofOfClaim1, `ProofOfClaim2, `ProofOfClaim3, `ProofToStrips, `ProofOneStatement, `ProofTwoMoves, `ProofTwoComparisons, `ProofOfClaim4, `ProofOfClaim5, `ProofExperiments, `ProofOfClaims6and7, `Paper50Proved, `WhereAndWhichWave, `PaperStatement]
   let names := env.constants.fold (init := (#[] : Array Name)) fun a n c =>
     match env.getModuleIdxFor? n with
     | some i => if mods.contains (env.header.moduleNames[i.toNat]!) && (match c with | .thmInfo _ => true | _ => false) && !n.isInternal then a.push n else a
