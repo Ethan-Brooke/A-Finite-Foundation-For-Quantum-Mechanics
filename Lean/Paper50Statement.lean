@@ -13,9 +13,9 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 /-!
 # Formal statement of the main results of "A Finite Foundation for Quantum Mechanics from Bits and Records" (APF Paper 50)
 
-This file holds definitions and seven claims of the paper. A claim is a sentence,
+This file holds definitions and eight claims of the paper. A claim is a sentence,
 `def Claim… : Prop`, and nothing is proved here. The proofs are in other files, which import this
-one. To know what the seven claims say, one has to read this file, and no other of ours.
+one. To know what the eight claims say, one has to read this file, and no other of ours.
 
 The numbers in brackets are those of the paper.
 -/
@@ -443,7 +443,7 @@ def SameLeft (a : Experiment n) (k : ℕ) (b : Experiment m) (l : ℕ)
 /-- **The symmetry of outcomes.** Take any two experiments, and in each the outcomes after any
 number of questions. Outcomes with which the same is left occur equally often, but for a
 difference that tends to zero, whatever is asked later in either experiment. That the frequencies
-themselves have limits is not presupposed. [Definition 7] -/
+themselves have limits is not presupposed. [Definition 10] -/
 def Symmetric (comes : Series) : Prop :=
   ∀ {n m : ℕ} (a : Experiment n) (b : Experiment m) (k l : ℕ), k ≤ a.questions → l ≤ b.questions →
     ∀ out, SameLeft a k b l out → ∀ i j, j ∈ out i →
@@ -457,7 +457,8 @@ def Born (comes : Series) : Prop :=
     Tendsto (frequency (comes a) i) atTop
       (𝓝 ((∑ r, ‖a.left _ i r‖ ^ 2) / ∑ j, ∑ r, ‖a.left a.questions j r‖ ^ 2))
 
-/-- **Claim 6. Born's rule holds if and only if outcomes have the symmetry.** [Theorem 14]
+/-- **Claim 6. Born's rule holds if and only if outcomes have the symmetry.**
+[Theorem 18(a), (b); Theorem S37(d)]
 There are series that have it. -/
 def Claim6_born : Prop :=
   (∀ comes : Series, Symmetric comes ↔ Born comes) ∧ ∃ comes : Series, Symmetric comes
@@ -475,7 +476,8 @@ def trigger {r : ℕ} (k : Fin r) : List (Op (r + 1)) :=
 def Ready {r : ℕ} (c : System (r + 1)) : Prop :=
   c.records = ∅ ∧ (c.rel 0).1 = true ∧ ∀ k : Fin r, (c.rel k.succ).1 = false
 
-/-- **Claim 7. The model alone does not give Born's rule.** [Theorem 15(d)]
+/-- **Claim 7. The model alone does not give Born's rule.**
+[Section 9.7; Theorem S38(e)]
 (a) There are ready pointers with any number of slots. Trigger the outcomes of one of them one
 after another. The only record is that of the first.
 (b) Let any sequence of wanted slots be given, one for each repetition, and take the same ready
@@ -492,5 +494,84 @@ def Claim7_left_open : Prop :=
       (c.run ((order j).flatMap trigger)).records = {((s j).succ, false)}) ∧
   ∃ comes : Series, (∀ {n : ℕ} (a : Experiment n) (j : ℕ),
     a.left a.questions (fun k => comes a j k) ≠ 0) ∧ ¬ Born comes
+
+/-! ## 8. What happens among the other strips -/
+
+/-- The moments of a run without records: for each strip the list of the states through which the
+system passes there. An empty list belongs to a strip at which the system has not been. -/
+abbrev Moments (n : ℕ) : Type := Fin n → List State
+
+/-- The amplitude of a run. [(5.1)] -/
+def Moments.amplitude (M : Moments n) (a : Fin n) : ℂ := ((M a).map z).sum
+
+/-- A move is done to all moments of a run. Every strip can be stepped by itself, and every two
+strips can be exchanged. -/
+def Move.onMoments : Move n → Moments n → Moments n
+  | step a, M => Function.update M a ((M a).map next)
+  | swap a b, M => M ∘ Equiv.swap a b
+
+/-- A coherent sum is done to a run: each strip has the moments of all its processes. -/
+def CoherentSum.onMoments (S : CoherentSum n) (M : Moments n) : Moments n :=
+  fun a => S.flatMap fun u => u.foldl (fun M s => s.onMoments M) M a
+
+/-- **Without loss.** To do it and then to undo it multiplies every amplitude by the same positive
+whole number. -/
+def CoherentSum.NoLoss (S : CoherentSum n) : Prop :=
+  ∃ N : ℕ, 0 < N ∧ S.matrixᴴ * S.matrix = (N : ℂ) • 1
+
+/-- What is at strip `c` afterwards was at strip `c` before. -/
+def CoherentSum.Leaves (S : CoherentSum n) (c : Fin n) : Prop :=
+  ∀ u ∈ S, ∀ a, a ≠ c → Paper50.matrix u c a = 0
+
+/-- What can happen among the other strips. -/
+inductive Case
+  | done | round | room
+
+/-- `Elsewhere k M c M' c'`: the run `M'` results from the run `M` by something that happens among
+the strips other than `c`, and `c'` is the strip `c` afterwards. [Definition 7] -/
+inductive Elsewhere : Case → ∀ {n m : ℕ}, Moments n → Fin n → Moments m → Fin m → Prop
+  /-- (i) Something is done there without loss. -/
+  | done {n : ℕ} (four : 4 ≤ n) (S : CoherentSum n) (c : Fin n) (free : S.NoLoss)
+      (leaves : S.Leaves c) (M : Moments n) : Elsewhere .done M c (S.onMoments M) c
+  /-- (ii) The system passes through one more cycle at another strip, where it has been. -/
+  | round {n : ℕ} (four : 4 ≤ n) (M : Moments n) (a c : Fin n) (other : a ≠ c) (there : M a ≠ []) :
+      Elsewhere .round M c (Function.update M a
+        (M a ++ [(true, true), (false, true), (false, false), (true, false)])) c
+  /-- (iii) There is one more strip, where the system has not been. -/
+  | room {n : ℕ} (M : Moments n) (b : Fin (n + 1)) (c : Fin n) :
+      Elsewhere .room M c (b.insertNth (α := fun _ => List State) [] M) (b.succAbove c)
+
+/-- Every run whose amplitudes do not all vanish is repeated without end. `finds M h j` is the strip
+at which the system is found for the time `j`. Repetitions in which it is not found are not
+counted. No other condition is imposed. -/
+abbrev Findings : Type := ∀ {n : ℕ} (M : Moments n), M.amplitude ≠ 0 → ℕ → Fin n
+
+/-- The fraction of the first `K` findings that are at strip `a`. -/
+noncomputable def fraction (x : ℕ → Fin n) (a : Fin n) (K : ℕ) : ℝ :=
+  ((Finset.range K).filter fun j => x j = a).card / K
+
+/-- **It makes no difference.** What happens among the other strips in the way `k` changes the
+fraction of the findings at this one by a difference that tends to zero. That the fractions
+themselves have limits is not presupposed. -/
+def NoDifference (k : Case) (finds : Findings) : Prop :=
+  ∀ {n m : ℕ} {M : Moments n} {c : Fin n} {M' : Moments m} {c' : Fin m}, Elsewhere k M c M' c' →
+    ∀ h h', Tendsto (fun K => fraction (finds M' h') c' K - fraction (finds M h) c K) atTop (𝓝 0)
+
+/-- **Born's rule for the strip at which a system is found.** -/
+def BornForStrips (finds : Findings) : Prop :=
+  ∀ {n : ℕ} (M : Moments n) (h : M.amplitude ≠ 0) (a : Fin n),
+    Tendsto (fraction (finds M h) a) atTop
+      (𝓝 (‖M.amplitude a‖ ^ 2 / ∑ b, ‖M.amplitude b‖ ^ 2))
+
+/-- **Claim 8. Born's rule for the strip at which a system is found holds if and only if what
+happens among the other strips makes no difference to how often it is found at this one.**
+[Theorem 14(a), (c); Theorem S47(d)]
+(a) The equivalence. The condition is therefore as strong as the rule. (b) There are findings that
+satisfy it. (c) None of its three cases follows from the other two. The condition is put in: it is
+neither proved from the model nor claimed of nature. -/
+def Claim8_other_strips : Prop :=
+  (∀ finds : Findings, (∀ k, NoDifference k finds) ↔ BornForStrips finds) ∧
+  (∃ finds : Findings, ∀ k, NoDifference k finds) ∧
+  ∀ k, ∃ finds : Findings, ¬ NoDifference k finds ∧ ∀ j, j ≠ k → NoDifference j finds
 
 end Paper50

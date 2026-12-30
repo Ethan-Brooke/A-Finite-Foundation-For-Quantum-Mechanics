@@ -1,5 +1,5 @@
 name = "MinimalRecordModel"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["MinimalRecordModel"]
 
 [[require]]
@@ -199,8 +199,27 @@ roots = [
   "ProofOfClaim5",
   "ProofExperiments",
   "ProofOfClaims6and7",
+  "ProofOfClaim8",
   "Paper50Proved",
   "WhereAndWhichWave",
   "PaperStatement",
+  "FourOrMore",
+  "FromTheSums",
+  "TwoToOne",
+  "WhatIsNeeded",
+  "ThreeComparisons",
+  "OneMoreRound",
+  "SameShare",
+  "TheOtherStrips",
+  "HowStrongItIs",
+  "SameEnd",
+  "WhatARunMustKeep",
+  "AStripLeftAlone",
+  "NotLost",
+  "MixtureOfAmounts",
+  "EveryQuestionInTheLimit",
+  "AfterARecord",
+  "BornFromThreeOutcomes",
+  "PaperOther",
   "Minimal"
 ]

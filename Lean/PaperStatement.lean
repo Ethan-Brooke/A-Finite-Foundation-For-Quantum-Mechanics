@@ -26,7 +26,7 @@ alias theorem396 := Paper50.Bridge.Relation.two_comparisons
 alias theorem397 := Paper50.Bridge.Two.two_moves
 -- two systems with separate references
 alias theorem398 := Paper50.Bridge.with_two_references
--- the seven claims of the formal statement
+-- the eight claims of the formal statement
 alias theorem399 := main_results
 -- what is left with an answer: the list is taken twice, the second time with all strips outside the group two steps on
 alias theorem400 := Minimal.group_num
