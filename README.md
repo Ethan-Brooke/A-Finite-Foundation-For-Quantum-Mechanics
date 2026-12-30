@@ -6,6 +6,12 @@ Quantum mechanics is one of the best-tested theories we have, and there is still
 
 The paper develops this idea into a mathematical model and proposes it as a possible description of nature. The files here give formal versions of all its numbered theorems, with proofs written in Lean 4, a language in which a computer verifies every step.
 
+## Explore the paper and its proofs
+
+The [eight-step walkthrough](https://admissibilityphysics.com/quantum-chain/) pairs each experiment with its Lean statement. Read [Paper 50 v1.2](https://doi.org/10.5281/zenodo.25806138) and the [technical supplement](https://doi.org/10.5281/zenodo.25806174) for the full argument. The [archived Lean source](https://doi.org/10.5281/zenodo.25805877) fixes the exact version of the proofs.
+
+The [Prove2Me collection](https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records) groups the proofs by topic. Parts I–VI cite v1.0. The two Appendix B missions cite v1.1. The [mission guide](https://admissibilityphysics.com/quantum-chain/#missions) lists them in reading order. For the one-condition argument for Born’s rule introduced in v1.2, see [Step 7](https://admissibilityphysics.com/quantum-chain/#step-7).
+
 ## The mark and the Möbius strip
 
 In 1969 George Spencer-Brown published *Laws of Form*, a short book that builds logic from a single sign, the mark. A mark draws a distinction: something is marked, or it is not. To cross the boundary and cross it again is as if it had never been crossed. Spencer-Brown also considered forms that contain themselves. Some of them have no fixed value and alternate instead, which he associated with time.
