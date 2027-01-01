@@ -6,6 +6,8 @@ Quantum mechanics is one of the best-tested theories we have, and there is still
 
 The paper develops this idea into a mathematical model and proposes it as a possible description of nature. The files here give formal versions of all its numbered theorems, with proofs written in Lean 4, a language in which a computer verifies every step.
 
+**These are the files of version 1.2 of the paper.** [Version 2.0](https://doi.org/10.5281/zenodo.25728551) of the paper uses the library [The Quantum Chain, version 2.0](https://github.com/Ethan-Brooke/The-Quantum-Chain). It contains all 211 files of this repository unchanged, and 72 more. There Born's rule follows from one statement about the world, and the condition that is used below is a theorem.
+
 ## Explore the paper and its proofs
 
 The [eight-step walkthrough](https://admissibilityphysics.com/quantum-chain/) pairs each experiment with its Lean statement. Read [Paper 50 v1.2](https://doi.org/10.5281/zenodo.25806138) and the [technical supplement](https://doi.org/10.5281/zenodo.25806174) for the full argument. The [archived Lean source](https://doi.org/10.5281/zenodo.25805877) fixes the exact version of the proofs.
