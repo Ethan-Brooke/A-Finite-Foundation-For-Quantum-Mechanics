@@ -12,7 +12,7 @@ The paper develops this idea into a mathematical model and proposes it as a poss
 
 The [eight-step walkthrough](https://admissibilityphysics.com/quantum-chain/) pairs each experiment with its Lean statement. Read [Paper 50 v1.2](https://doi.org/10.5281/zenodo.25806138) and the [technical supplement](https://doi.org/10.5281/zenodo.25806174) for the full argument. The [archived Lean source](https://doi.org/10.5281/zenodo.25805877) fixes the exact version of the proofs.
 
-The [Prove2Me collection](https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records) groups the proofs by topic. Parts I–VI cite v1.0. The two Appendix B missions cite v1.1. The [mission guide](https://admissibilityphysics.com/quantum-chain/#missions) lists them in reading order. For the one-condition argument for Born’s rule introduced in v1.2, see [Step 7](https://admissibilityphysics.com/quantum-chain/#step-7).
+The [Prove2Me collection](https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records) groups the proofs by topic. Parts I–VI cite v1.0. The two Appendix B missions cite v1.1. The [mission guide](https://admissibilityphysics.com/quantum-chain/#missions) lists them in reading order. For Born’s rule from the one condition of version 1.2, see Claim 8 in [Paper50Statement.lean](Lean/Paper50Statement.lean).
 
 ## The mark and the Möbius strip
 
